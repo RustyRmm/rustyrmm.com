@@ -151,6 +151,42 @@
   .plan .btn { align-self: flex-start; margin-top: 18px; }
   @media (max-width: 980px) { .plans { grid-template-columns: 1fr; max-width: 620px; margin: 0 auto; } }
 
+  /* Pricing comparison */
+  .price-hero { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 6px 14px; margin: -24px 0 36px; text-align: center; }
+  .price-hero .big { font-size: 44px; font-weight: 800; letter-spacing: -.02em; color: var(--accent); }
+  .price-hero .unit { color: var(--muted); font-size: 18px; }
+  .cmp-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); -webkit-overflow-scrolling: touch; }
+  .cmp { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 15px; }
+  .cmp th, .cmp td { padding: 14px 16px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  .cmp thead th { font-size: 13px; font-weight: 600; color: var(--muted); background: var(--surface-2); white-space: nowrap; }
+  .cmp thead th small { display: block; font-weight: 400; color: var(--subtle); }
+  .cmp tbody th { font-weight: 700; white-space: nowrap; position: sticky; left: 0; background: var(--surface); }
+  .cmp tbody th small, .cmp td small { display: block; font-weight: 400; font-size: 13px; color: var(--subtle); margin-top: 2px; white-space: normal; }
+  .cmp .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cmp tbody tr:last-child > * { border-bottom: 0; }
+  .cmp tr.ours > * { background: var(--accent-soft); }
+  .cmp tr.ours th { color: var(--accent); }
+  .cmp tr.ours .n { font-weight: 700; color: var(--fg); }
+  .cmp-notes { margin: 14px 0 0; font-size: 13px; color: var(--subtle); }
+  .cmp-notes details { margin-top: 8px; }
+  .cmp-notes summary { cursor: pointer; color: var(--muted); }
+  .cmp-notes ul { margin: 8px 0 0; padding-left: 18px; }
+  .cmp-notes a { color: var(--accent); }
+  .why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 36px; }
+  .why .card h3 { margin-top: 0; }
+  .fair { margin: 18px 0 0; padding: 18px 22px; border-radius: var(--radius); border: 1px dashed var(--border); color: var(--muted); font-size: 15px; }
+  .fair strong { color: var(--fg); }
+  @media (max-width: 860px) { .why { grid-template-columns: 1fr; } .price-hero .big { font-size: 36px; } }
+  .cmp .m-only { display: none; }
+  @media (max-width: 640px) {
+    .cmp { min-width: 0; font-size: 14px; }
+    .cmp th, .cmp td { padding: 12px 10px; }
+    .cmp th:nth-child(2), .cmp td:nth-child(2), .cmp th:nth-child(3), .cmp td:nth-child(3) { display: none; }
+    .cmp tbody th { white-space: normal; min-width: 120px; }
+    .cmp .m-only { display: block; color: var(--muted); }
+    .cmp .n { white-space: normal; }
+  }
+
   /* CTA + contact */
   .cta-band { border-radius: 20px; padding: 48px; background: linear-gradient(135deg, #b1461b, #d9601f); color: #fff; display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: center; }
   .cta-band p { color: rgb(255 255 255 / .85); margin: 12px 0 0; }
@@ -196,6 +232,7 @@
       <a href="#features">Features</a>
       <a href="#platforms">Platforms</a>
       <a href="#hosting">Hosting</a>
+      <a href="#pricing">Pricing</a>
       <a href="#contact">Contact</a>
       <a href="#feedback">Feedback</a>
     </nav>
@@ -380,7 +417,7 @@
             <li>Updates and backups included</li>
             <li>Scales to any number of devices</li>
           </ul>
-          <div class="meta">On a subdomain of rustyrmm.com.</div>
+          <div class="meta"><strong style="color: var(--fg)">$1 per device a month</strong>, $29 minimum. Unlimited technicians. <a href="#pricing" style="color: var(--accent)">Compare</a></div>
           <a class="btn btn-primary" href="https://signup.rustyrmm.com">Start free trial</a>
         </div>
         <div class="plan">
@@ -410,6 +447,56 @@
           <a class="btn btn-ghost" href="mailto:sales@rustyrmm.com?subject=Cloud%20Managed">Contact sales</a>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Pricing</span>
+        <h2>One simple price, no seat fees</h2>
+        <p class="lead">RustyRMM Cloud charges for the devices you manage, and nothing else. Every feature and every technician is included. Here’s how that compares with the RMMs MSPs shortlist most.</p>
+      </div>
+      <div class="price-hero"><span class="big">$1</span><span class="unit">per device / month · $29 minimum · unlimited technicians · free trial, no card</span></div>
+      <div class="cmp-wrap">
+        <table class="cmp">
+          <caption class="sr-only" style="position:absolute;left:-9999px">Monthly cost of RustyRMM Cloud and other RMMs for three example fleets</caption>
+          <thead>
+            <tr><th scope="col">Product</th><th scope="col">How it’s priced</th><th scope="col">Seat fees</th><th scope="col" class="n">50 devices<small>1 technician</small></th><th scope="col" class="n">250 devices<small>3 technicians</small></th><th scope="col" class="n">1,000 devices<small>5 technicians</small></th></tr>
+          </thead>
+          <tbody>
+            <tr class="ours"><th scope="row">RustyRMM Cloud<small>Hosted for you</small><small class="m-only">$1 per device, $29 min, no seat fees</small></th><td>$1 per device<small>$29 minimum, billed monthly</small></td><td>None</td><td class="n">$50</td><td class="n">$250</td><td class="n">$1,000</td></tr>
+            <tr><th scope="row">NinjaOne<small>Quote only</small><small class="m-only">Per device, by volume</small></th><td>Per device<small>Reported $1.50–$3.75, by volume</small></td><td>None</td><td class="n">$75–$188</td><td class="n">$375–$938</td><td class="n">$1,500–$3,750</td></tr>
+            <tr><th scope="row">Datto RMM<small>Quote only</small><small class="m-only">Per endpoint, annual contract</small></th><td>Per endpoint<small>Reported $2–$4.50, usually an annual contract</small></td><td>None</td><td class="n">$100–$225</td><td class="n">$500–$1,125</td><td class="n">$2,000–$4,500</td></tr>
+            <tr><th scope="row">Level<small>Published</small><small class="m-only">$2 per endpoint, 10 free</small></th><td>$2 per endpoint<small>First 10 endpoints free</small></td><td>None</td><td class="n">$80</td><td class="n">$480</td><td class="n">$1,980</td></tr>
+            <tr><th scope="row">Atera<small>Published</small><small class="m-only">$129–$209 per technician</small></th><td>Per technician<small>MSP plans $129–$209 each, unlimited devices</small></td><td>Every technician</td><td class="n">$129–$209</td><td class="n">$387–$627</td><td class="n">$645–$1,045</td></tr>
+            <tr><th scope="row">Syncro<small>Published</small><small class="m-only">$129–$179 per user</small></th><td>Per user<small>$129–$179 each, unlimited devices</small></td><td>Every user</td><td class="n">$129–$179</td><td class="n">$387–$537</td><td class="n">$645–$895</td></tr>
+            <tr><th scope="row">Tactical RMM<small>Self-host only</small><small class="m-only">Self-hosted; $55/mo for macOS & Linux</small></th><td>Free for Windows<small>$55/mo sponsorship adds macOS, Linux and signed agents; you run the server</small></td><td>None</td><td class="n">$55 + server</td><td class="n">$55 + server</td><td class="n">$55 + server</td></tr>
+            <tr><th scope="row">Action1<small>Patch management</small><small class="m-only">200 endpoints free, then quote</small></th><td>First 200 endpoints free<small>Quote above 200</small></td><td>None</td><td class="n">$0</td><td class="n">Quote</td><td class="n">Quote</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cmp-notes">
+        <p>Monthly cost in USD at list price, before tax. Competitor figures are published prices or, where a vendor only quotes, the range reported by independent pricing reviews in 2026. Annual-billing rates where vendors publish both; prices change, so check with each vendor. Add-ons such as backup and EDR aren’t included for anyone. Product names are trademarks of their owners.</p>
+        <details>
+          <summary>Sources (checked December 2026)</summary>
+          <ul>
+            <li>NinjaOne: <a href="https://www.flamingo.run/blog/ninjaone-pricing" rel="noopener nofollow" target="_blank">Flamingo</a>, <a href="https://www.spotsaas.com/blog/ninjaone-pricing" rel="noopener nofollow" target="_blank">SpotSaaS</a></li>
+            <li>Datto RMM: <a href="https://breezermm.com/rmm-pricing/datto-rmm/" rel="noopener nofollow" target="_blank">Breezer</a>, <a href="https://rallied.ai/blog/datto-rmm-pricing-what-msps-actually-pay/" rel="noopener nofollow" target="_blank">Rallied</a></li>
+            <li>Level: <a href="https://frontdeskreview.com/software/rmm-software/level/" rel="noopener nofollow" target="_blank">Front Desk Review</a></li>
+            <li>Atera: <a href="https://heliosmsp.io/pricing/atera" rel="noopener nofollow" target="_blank">Helios</a>, <a href="https://www.spotsaas.com/blog/atera-pricing" rel="noopener nofollow" target="_blank">SpotSaaS</a></li>
+            <li>Syncro: <a href="https://syncrosecure.com/pricing/" rel="noopener nofollow" target="_blank">Syncro pricing page</a></li>
+            <li>Tactical RMM: <a href="https://www.openmsp.ai/blog/tactical-rmm-review" rel="noopener nofollow" target="_blank">OpenMSP</a></li>
+            <li>Action1: <a href="https://breezermm.com/rmm-pricing/action1/" rel="noopener nofollow" target="_blank">Breezer</a></li>
+          </ul>
+        </details>
+      </div>
+      <div class="why">
+        <div class="card"><h3>Grow your team, not your bill</h3><p>There are no per-technician or per-user seats. Add staff, contractors or a customer’s own IT person and the price stays the same.</p></div>
+        <div class="card"><h3>Everything in the one price</h3><p>Remote desktop in the browser, scripts, OS and third-party patching, vulnerability management, alerts, branded reports and custom roles all come with every device. No add-on tiers.</p></div>
+        <div class="card"><h3>Pay for what you manage</h3><p>Each month’s bill follows the most devices you had enabled that month, so a small shop pays $29 and a growing one never commits to a volume tier up front.</p></div>
+      </div>
+      <p class="fair"><strong>When something else may cost less:</strong> with a very large fleet per technician (roughly 130 devices or more each), per-technician plans like Atera and Syncro can come out cheaper. Tactical RMM is cheaper still if you’re happy to run and secure your own server, and Action1 is free for small fleets that only need patching. RustyRMM doesn’t include a PSA or ticketing system, which Atera, Syncro and NinjaOne bundle.</p>
     </div>
   </section>
 
@@ -480,7 +567,7 @@
       <a class="brand" href="#top"><img src="img/mark.png" alt="">RustyRMM</a>
       <p style="margin: 10px 0 0; max-width: 300px">Remote monitoring and management for MSPs and IT teams.</p>
     </div>
-    <div><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#platforms">Platforms</a></li><li><a href="#hosting">Hosting</a></li><li><a href="#feedback">Report a bug</a></li></ul></div>
+    <div><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#platforms">Platforms</a></li><li><a href="#hosting">Hosting</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#feedback">Report a bug</a></li></ul></div>
     <div><h4>Contact</h4><ul><li><a href="mailto:sales@rustyrmm.com">sales@rustyrmm.com</a></li><li><a href="mailto:support@rustyrmm.com">support@rustyrmm.com</a></li><li><a href="mailto:abuse@rustyrmm.com">abuse@rustyrmm.com</a></li></ul></div>
     <div><h4>Resources</h4><ul><li><a href="https://github.com/RustyRmm/rustyrmm-releases/releases">Agent releases</a></li><li><a href="https://github.com/rustyrmm">GitHub</a></li></ul></div>
   </div>
